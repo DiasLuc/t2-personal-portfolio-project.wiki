@@ -1,6 +1,6 @@
 **Adapted Test Plan and Strategy**
 
-Based on ISO-29119-3. **Leadership in Software Testing Course **by 
+Based on ISO-29119-3. Leadership in Software Testing Course by Julio de Lima
 
 **1. Epic and General Estimate of Testing Effort**
 
