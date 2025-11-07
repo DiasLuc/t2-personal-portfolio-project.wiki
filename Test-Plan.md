@@ -1,6 +1,4 @@
-**Adapted Test Plan**
-
-**and Strategy**
+**Adapted Test Plan and Strategy**
 
 Based on ISO-29119-3. **Leadership in Software Testing Course **by 
 
