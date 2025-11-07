@@ -2,8 +2,7 @@
 
 **and Strategy**
 
-Based on ISO-29119-3. **Leadership in Software Testing Course** by
-[[Júlio de Lima]{.underline}](http://www.juliodelima.com.br)
+Based on ISO-29119-3. **Leadership in Software Testing Course **by 
 
 **1. Epic and General Estimate of Testing Effort**
 
@@ -11,324 +10,81 @@ API for Book Ratings and Reviews app.
 
 **2. User Stories and Estimate of Testing Effort**
 
-  -----------------------------------------------------------------------
-  Code        Description                                  Effort
-  ----------- -------------------------------------------- --------------
-  US01        As a user, I want to register with a         Medium
-              username and password, so that I can create  
-              an account                                   
-
-  US02        As a registered user, I want to login with   Medium
-              my credentials so that I can perform actions 
-              requiring authentication.                    
-
-  US03        As a user, I want to view a list of all      Low
-              books, regardless of whether I'm logged in,  
-              so that I can see all available books        
-              without being logged in.                     
-
-  US04        As an authenticated user, I want to add a    High
-              new book with title and author, so that book 
-              will be available for rating and reviewing   
-
-  US05        As a user, I want to view all of the reviews Low
-              for a specific book, so that I can see what  
-              other people thought about the book          
-
-  US06        As an authenticated user, I want to add a    High
-              rating(1-10) and a review to a book, so that 
-              I can share my opinion                       
-
-  US07        As an authenticated user, I want to delete   High
-              my own review, so that I can remove my       
-              public feedback if I change my mind          
-  -----------------------------------------------------------------------
+| Code | Description | Effort |
+| --- | --- | --- |
+| US01 | As a user, I want to register with a username and password, so that I can create an account | Medium |
+| US02 | As a registered user, I want to login with my credentials so that I can perform actions requiring authentication. | Medium |
+| US03 | As a user, I want to view a list of all books, regardless of whether I’m logged in, so that I can see all available books without being logged in. | Low |
+| US04 | As an authenticated user, I want to add a new book with title and author, so that book will be available for rating and reviewing | High |
+| US05 | As a user, I want to view all of the reviews for a specific book, so that I can see what other people thought about the book | Low |
+| US06 | As an authenticated user, I want to add a rating(1-10) and a review to a book, so that I can share my opinion | High |
+| US07 | As an authenticated user, I want to delete my own review, so that I can remove my public feedback if I change my mind | High |
 
 **3. Test Conditions and Layers**
 
 **US01: Register a new user**
 
-+-----+----------------------------+--------------------+-------------+
-| ID  | Condition                  | Expected Result    | Layer       |
-+=====+============================+====================+=============+
-| A   | Unique Username;           | Status Code 201;   | API         |
-|     |                            |                    |             |
-|     | Password provided          | Registration       |             |
-|     |                            | Success            |             |
-|     |                            |                    |             |
-|     |                            | Object returned    |             |
-|     |                            | with: id, username |             |
-+-----+----------------------------+--------------------+-------------+
-| B   | No Username;               | Status Code 400;   | API         |
-|     |                            |                    |             |
-|     | Password Provided          | Registration       |             |
-|     |                            | Failure            |             |
-|     |                            |                    |             |
-|     |                            | ​​"Username and      |             |
-|     |                            | password required" |             |
-+-----+----------------------------+--------------------+-------------+
-| C   | Unique Username;           | Status Code 400;   | API         |
-|     |                            |                    |             |
-|     | No Password Provided       | Registration       |             |
-|     |                            | Failure            |             |
-|     |                            |                    |             |
-|     |                            | "Username and      |             |
-|     |                            | password required" |             |
-+-----+----------------------------+--------------------+-------------+
-| D   | Existent Username;         | Status Code 409;   | API         |
-|     |                            |                    |             |
-|     | Password Provided          | Registration       |             |
-|     |                            | Failure            |             |
-|     |                            |                    |             |
-|     |                            | "User already      |             |
-|     |                            | exists"            |             |
-+-----+----------------------------+--------------------+-------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | Unique Username;  Password provided | Status Code 201; Registration Success Object returned with: id, username | API |
+| B | No Username; Password Provided | Status Code 400; Registration Failure ​​”Username and password required” | API |
+| C | Unique Username; No Password Provided | Status Code 400; Registration Failure “Username and password required” | API |
+| D | Existent Username; Password Provided | Status Code 409; Registration Failure “User already exists” | API |
 
 **US02: Login and get JWT token**
 
-+-----+----------------------------+-----------------+----------------+
-| ID  | Condition                  | Expected Result | Layer          |
-+=====+============================+=================+================+
-| A   | Existing Username;         | Status Code     | API            |
-|     |                            | 200;            |                |
-|     | Valid Password for         |                 |                |
-|     | Username                   | Login Success   |                |
-|     |                            |                 |                |
-|     |                            | JWT Token       |                |
-|     |                            | returned        |                |
-+-----+----------------------------+-----------------+----------------+
-| B   | Existing Username;         | Status Code     | API            |
-|     |                            | 401;            |                |
-|     | Invalid Password           |                 |                |
-|     |                            | Login Failure   |                |
-|     |                            |                 |                |
-|     |                            | "Invalid        |                |
-|     |                            | Credentials"    |                |
-+-----+----------------------------+-----------------+----------------+
-| C   | No Username;               | Status Code     | API            |
-|     |                            | 400;            |                |
-|     | Password Provided          |                 |                |
-|     |                            | Login Failure   |                |
-|     |                            |                 |                |
-|     |                            | "Username and   |                |
-|     |                            | password        |                |
-|     |                            | required"       |                |
-+-----+----------------------------+-----------------+----------------+
-| D   | Existing Username;         | Status Code     | API            |
-|     |                            | 400;            |                |
-|     | No Password Provided       |                 |                |
-|     |                            | Login Failure   |                |
-|     |                            |                 |                |
-|     |                            | "Username and   |                |
-|     |                            | password        |                |
-|     |                            | required"       |                |
-+-----+----------------------------+-----------------+----------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | Existing Username; Valid Password for Username | Status Code 200; Login Success JWT Token returned | API |
+| B | Existing Username; Invalid Password | Status Code 401; Login Failure “Invalid Credentials” | API |
+| C | No Username; Password Provided | Status Code 400; Login Failure “Username and password required” | API |
+| D | Existing Username; No Password Provided | Status Code 400; Login Failure “Username and password required” | API |
 
 **US03: List all books**
 
-+-----+----------------------------+-----------------+----------------+
-| ID  | Condition                  | Expected Result | Layer          |
-+=====+============================+=================+================+
-| A   | Request list of books      | Status Code     | API            |
-|     |                            | 200;            |                |
-|     |                            |                 |                |
-|     |                            | List of books   |                |
-|     |                            | in database     |                |
-|     |                            | returned        |                |
-+-----+----------------------------+-----------------+----------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | Request list of books | Status Code 200; List of books in database returned | API |
 
 **US04: Add a new book**
 
-+-----+----------------------------+-----------------+----------------+
-| ID  | Condition                  | Expected Result | Layer          |
-+=====+============================+=================+================+
-| A   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 201;            |                |
-|     |                            |                 |                |
-|     | Book Title passed in;      | Book Add        |                |
-|     |                            | Success         |                |
-|     | Book Author passed in      |                 |                |
-|     |                            | Book object     |                |
-|     |                            | returned with   |                |
-|     |                            | its: id, title, |                |
-|     |                            | author          |                |
-|     |                            |                 |                |
-|     |                            | "Book created"  |                |
-+-----+----------------------------+-----------------+----------------+
-| B   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 400;            |                |
-|     |                            |                 |                |
-|     | No Book Title passed in;   | Book Add        |                |
-|     |                            | Failure         |                |
-|     | Book Author passed in      |                 |                |
-|     |                            | "Title and      |                |
-|     |                            | Author          |                |
-|     |                            | Required"       |                |
-+-----+----------------------------+-----------------+----------------+
-| C   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 400;            |                |
-|     |                            |                 |                |
-|     | Book Title passed in;      | Book Add        |                |
-|     |                            | Failure         |                |
-|     | No Book Author passed in   |                 |                |
-|     |                            | "Title and      |                |
-|     |                            | Author          |                |
-|     |                            | Required"       |                |
-+-----+----------------------------+-----------------+----------------+
-| D   | No User Auth Token passed  | Status Code     | API            |
-|     | in;                        | 401;            |                |
-|     |                            |                 |                |
-|     | Book Title passed in;      | Book Add        |                |
-|     |                            | Failure         |                |
-|     | Book Author passed in      |                 |                |
-|     |                            | "Token          |                |
-|     |                            | required"       |                |
-+-----+----------------------------+-----------------+----------------+
-| E   | Invalid User Auth Token    | Status Code     | API            |
-|     | passed in;                 | 403;            |                |
-|     |                            |                 |                |
-|     | Book Title passed in;      | Book Add        |                |
-|     |                            | Failure         |                |
-|     | Book Author passed in      |                 |                |
-|     |                            | "Invalid token" |                |
-+-----+----------------------------+-----------------+----------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | User authenticated with valid token; Book Title passed in; Book Author passed in | Status Code 201; Book Add Success Book object returned with its: id, title, author “Book created” | API |
+| B | User authenticated with valid token; No Book Title passed in; Book Author passed in | Status Code 400; Book Add Failure “Title and Author Required” | API |
+| C | User authenticated with valid token; Book Title passed in; No Book Author passed in | Status Code 400; Book Add Failure “Title and Author Required” | API |
+| D | No User Auth Token passed in; Book Title passed in; Book Author passed in | Status Code 401; Book Add Failure “Token required” | API |
+| E | Invalid User Auth Token passed in; Book Title passed in; Book Author passed in | Status Code 403; Book Add Failure “Invalid token” | API |
 
 **US05: Get reviews for a book**
 
-+-----+----------------------------+------------------+---------------+
-| ID  | Condition                  | Expected Result  | Layer         |
-+=====+============================+==================+===============+
-| A   | Existing book ID           | Status Code 200; | API           |
-|     |                            |                  |               |
-|     |                            | Get Reviews      |               |
-|     |                            | Success          |               |
-|     |                            |                  |               |
-|     |                            | List of review   |               |
-|     |                            | objects for book |               |
-|     |                            | returned         |               |
-+-----+----------------------------+------------------+---------------+
-| B   | Invalid book ID            | Status Code 400; | API           |
-|     |                            |                  |               |
-|     |                            | Get Review       |               |
-|     |                            | Failure          |               |
-|     |                            |                  |               |
-|     |                            | "Invalid Book    |               |
-|     |                            | ID"              |               |
-+-----+----------------------------+------------------+---------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | Existing book ID | Status Code 200; Get Reviews Success List of review objects for book returned | API |
+| B | Invalid book ID | Status Code 400; Get Review Failure “Invalid Book ID” | API |
 
 **US06: Add a review for a book**
 
-+-----+----------------------------+---------------------+-----------+
-| ID  | Condition                  | Expected Result     | Layer     |
-+=====+============================+=====================+===========+
-| A   | User authenticated with    | Status Code 201;    | API       |
-|     | valid token;               |                     |           |
-|     |                            | Review Creation     |           |
-|     | Valid Rating(1-10) passed  | Success             |           |
-|     | in;                        |                     |           |
-|     |                            | Review object       |           |
-|     | Review text passed in      | returned with its:  |           |
-|     |                            | id, bookId, userId, |           |
-|     |                            | username, rating,   |           |
-|     |                            | text.               |           |
-|     |                            |                     |           |
-|     |                            | "Review created"    |           |
-+-----+----------------------------+---------------------+-----------+
-| B   | User authenticated with    | Status Code 400;    | API       |
-|     | valid token;               |                     |           |
-|     |                            | Review Creation     |           |
-|     | No Rating passed in;       | Failure             |           |
-|     |                            |                     |           |
-|     | Review text passed in      | "Rating and text    |           |
-|     |                            | required or rating  |           |
-|     |                            | out of range"       |           |
-+-----+----------------------------+---------------------+-----------+
-| C   | User authenticated with    | Status Code 400;    | API       |
-|     | valid token;               |                     |           |
-|     |                            | Review Creation     |           |
-|     | Out of Range Rating passed | Failure             |           |
-|     | in;                        |                     |           |
-|     |                            | "Rating and text    |           |
-|     | Review text passed in      | required or rating  |           |
-|     |                            | out of range"       |           |
-+-----+----------------------------+---------------------+-----------+
-| D   | User authenticated with    | Status Code 400;    | API       |
-|     | valid token;               |                     |           |
-|     |                            | Review Creation     |           |
-|     | Valid Rating (1-10) passed | Failure             |           |
-|     | in;                        |                     |           |
-|     |                            | "Rating and text    |           |
-|     | No Review text passed in   | required or rating  |           |
-|     |                            | out of range"       |           |
-+-----+----------------------------+---------------------+-----------+
-| E   | No User Auth Token passed  | Status Code 401;    | API       |
-|     | in;                        |                     |           |
-|     |                            | Review Creation     |           |
-|     | Valid Rating(1-10) passed  | Failure             |           |
-|     | in;                        |                     |           |
-|     |                            | "Token required"    |           |
-|     | Review text passed in      |                     |           |
-+-----+----------------------------+---------------------+-----------+
-| F   | Invalid User Auth Token    | Status Code 403;    | API       |
-|     | passed in;                 |                     |           |
-|     |                            | Review Creation     |           |
-|     | Valid Rating(1-10) passed  | Failure             |           |
-|     | in;                        |                     |           |
-|     |                            | "Invalid Token"     |           |
-|     | Review text passed in      |                     |           |
-+-----+----------------------------+---------------------+-----------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | User authenticated with valid token; Valid Rating(1-10) passed in; Review text passed in | Status Code 201; Review Creation Success Review object returned with its: id, bookId, userId, username, rating, text. “Review created” | API |
+| B | User authenticated with valid token; No Rating passed in; Review text passed in | Status Code 400; Review Creation Failure “Rating and text required or rating out of range” | API |
+| C | User authenticated with valid token; Out of Range Rating passed in; Review text passed in | Status Code 400; Review Creation Failure “Rating and text required or rating out of range” | API |
+| D | User authenticated with valid token; Valid Rating (1-10) passed in; No Review text passed in | Status Code 400; Review Creation Failure “Rating and text required or rating out of range” | API |
+| E | No User Auth Token passed in; Valid Rating(1-10) passed in; Review text passed in | Status Code 401; Review Creation Failure “Token required” | API |
+| F | Invalid User Auth Token passed in; Valid Rating(1-10) passed in; Review text passed in | Status Code 403; Review Creation Failure “Invalid Token” | API |
 
 **US07: Delete a review**
 
-+-----+----------------------------+-----------------+----------------+
-| ID  | Condition                  | Expected Result | Layer          |
-+=====+============================+=================+================+
-| A   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 204;            |                |
-|     |                            |                 |                |
-|     | Valid Review ID;           | Review Deletion |                |
-|     |                            | Success         |                |
-|     | Review Belongs to logged   |                 |                |
-|     | in user                    | "Review         |                |
-|     |                            | deleted"        |                |
-+-----+----------------------------+-----------------+----------------+
-| B   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 403;            |                |
-|     |                            |                 |                |
-|     | Valid Review ID;           | Review Deletion |                |
-|     |                            | Failure         |                |
-|     | Review Belongs to OTHER    |                 |                |
-|     | user                       | "Invalid token  |                |
-|     |                            | or not          |                |
-|     |                            | authorized      |                |
-+-----+----------------------------+-----------------+----------------+
-| C   | No User Auth Token passed  | Status Code     | API            |
-|     | in;                        | 401;            |                |
-|     |                            |                 |                |
-|     | Valid Review ID;           | Review Deletion |                |
-|     |                            | Failure         |                |
-|     |                            |                 |                |
-|     |                            | "Token          |                |
-|     |                            | required"       |                |
-+-----+----------------------------+-----------------+----------------+
-| D   | Invalid Auth Token passed  | Status Code     | API            |
-|     | in;                        | 403;            |                |
-|     |                            |                 |                |
-|     | Valid Review ID;           | Review Deletion |                |
-|     |                            | Failure         |                |
-|     |                            |                 |                |
-|     |                            | "Invalid token" |                |
-+-----+----------------------------+-----------------+----------------+
-| E   | User authenticated with    | Status Code     | API            |
-|     | valid token;               | 404;            |                |
-|     |                            |                 |                |
-|     | Invalid Review ID;         | Review Deletion |                |
-|     |                            | Failure         |                |
-|     |                            |                 |                |
-|     |                            | "Review not     |                |
-|     |                            | found"          |                |
-+-----+----------------------------+-----------------+----------------+
+| ID | Condition | Expected Result | Layer |
+| --- | --- | --- | --- |
+| A | User authenticated with valid token; Valid Review ID; Review Belongs to logged in user | Status Code 204; Review Deletion Success “Review deleted” | API |
+| B | User authenticated with valid token; Valid Review ID; Review Belongs to OTHER user | Status Code 403; Review Deletion Failure “Invalid token or not authorized | API |
+| C | No User Auth Token passed in; Valid Review ID; | Status Code 401; Review Deletion Failure “Token required” | API |
+| D | Invalid Auth Token passed in; Valid Review ID; | Status Code 403; Review Deletion Failure “Invalid token” | API |
+| E | User authenticated with valid token; Invalid Review ID; | Status Code 404; Review Deletion Failure “Review not found” | API |
 
 **4. Exploratory Test Missions**
 
-> Explore the books/{bookId}/reviews endpoint of the book review API.
+Explore the books/{bookId}/reviews endpoint of the book review API.
+
